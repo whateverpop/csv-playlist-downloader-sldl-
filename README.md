@@ -11,7 +11,7 @@ No credentials are included, you need your own Soulseek account creds.
 ## Dependencies
 Required:
 1. **Soulseek account** (a separate account from any other Soulseek client is recommended).
-2. **.NET 6 runtime** (x64 in your case) from dotnet.microsoft.com. Pick ".NET Runtime 6.0.x", not the SDK.
+2. **.NET 6 runtime** (x64, depending on your hardware) from dotnet.microsoft.com. Pick ".NET Runtime 6.0.x", not the SDK.
    .NET 6 is out of support but should still be downloadable. If you already have .NET 8 or newer,
    you can try that instead: see the comment in `dl.bat`. Not tested.
 3. **Python 3** from python.org. In the installer tick "Add python.exe to PATH".
