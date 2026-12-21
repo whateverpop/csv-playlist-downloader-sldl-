@@ -75,6 +75,7 @@ Use double quotes around anything with spaces. `dl --help` lists all options.
 
 
 
+
 ## What is in this folder
 
 The folder is a copy of a working [sldl](https://github.com/fiso64/sldl) 2.6.0 build for .NET 6, plus a few small files for configuration and post-processing. Keep the folder together: the program loads its libraries from the same directory.
@@ -96,24 +97,34 @@ The folder is a copy of a working [sldl](https://github.com/fiso64/sldl) 2.6.0 b
 | `sldl.dll` | The sldl program itself. |
 | `sldl.runtimeconfig.json` | Tells .NET which runtime the program needs (.NET 6). |
 | `sldl.deps.json` | Lists every library the program depends on. All DLLs below appear in it. |
-| `runtimes/win/lib/net6.0/System.Management.dll` | Windows-specific version of a system library. Leave the `runtimes` folder in place. |
+| `runtimes/win/lib/net6.0/System.Management.dll` | Windows-specific version of a system library, needed by the Google login code. Leave the `runtimes` folder in place. |
 
 ### Libraries
 
-These are third-party open-source libraries that sldl is built on. They are not extra files. Not every one is used by the CSV workflow, but they ship with the program and should stay.
+These are third-party open-source libraries, not extra files. Downloads from a CSV file or a search string only need some of them. The rest support other input types and stay unused until those are run. Keep the whole folder together.
 
-| File | What it is | Needed for CSV downloads? |
+**Libraries sldl uses directly**
+
+| File | What it is | Used for |
 |---|---|---|
-| `Soulseek.dll` | Soulseek network client library, the core of sldl | Yes |
-| `SmallestCSVParser.dll` | Reads CSV files | Yes |
-| `TagLibSharp.dll` | Reads and writes audio file tags | Probably |
-| `Goblinfactory.Konsole.dll` | Terminal display library (progress bars, console layout) | Yes, for the progress display |
-| `Newtonsoft.Json.dll` | JSON reading and writing | Yes |
-| `System.CodeDom.dll`, `System.IO.Pipelines.dll`, `System.Text.Encodings.Web.dll`, `System.Text.Json.dll`, `Microsoft.Bcl.AsyncInterfaces.dll` | General-purpose .NET helper libraries | Yes |
-| `YoutubeExplode.dll` | Fetches YouTube video and playlist information | No, only for YouTube links |
-| `Google.Apis.dll`, `Google.Apis.Core.dll`, `Google.Apis.Auth.dll`, `Google.Apis.YouTube.v3.dll` | Google/YouTube API client libraries | No, only for YouTube links |
-| `SpotifyAPI.Web.dll`, `SpotifyAPI.Web.Auth.dll` | Spotify API client and login helper | No, only for Spotify links |
-| `EmbedIO.dll`, `Swan.Lite.dll` | Small embedded web server, probably used for the Spotify login redirect | No |
-| `AngleSharp.dll`, `HtmlAgilityPack.dll` | HTML parsing, probably for reading web pages as input | Probably not |
+| `Soulseek.dll` | Soulseek network client library | All searching and downloading |
+| `SmallestCSVParser.dll` | CSV parser | CSV playlist input |
+| `TagLibSharp.dll` | Audio file tag library | Reading tags and audio properties (duration, bitrate, sample rate, bit depth) of local files, for `name-format` values and for checking files against conditions |
+| `Goblinfactory.Konsole.dll` | Terminal display library | Console output during searching and downloading, such as progress bars |
+| `HtmlAgilityPack.dll` | HTML parser | Bandcamp and YouTube inputs |
+| `YoutubeExplode.dll` | YouTube library | YouTube playlist input |
+| `Google.Apis.YouTube.v3.dll` | YouTube Data API client | YouTube playlist input with an API key |
+| `SpotifyAPI.Web.dll`, `SpotifyAPI.Web.Auth.dll` | Spotify API client and login helper | Spotify input. Needs your own Spotify developer app. |
 
-The descriptions come from what each library is generally used for. For exact usage, check the sldl source code.
+**Libraries pulled in by the ones above**
+
+| File | What it is | Needed by |
+|---|---|---|
+| `AngleSharp.dll` | HTML parser | `YoutubeExplode` |
+| `EmbedIO.dll`, `Swan.Lite.dll` | Small embedded web server | `SpotifyAPI.Web.Auth`, for the local Spotify login redirect |
+| `Google.Apis.dll`, `Google.Apis.Core.dll`, `Google.Apis.Auth.dll` | Google API base libraries | `Google.Apis.YouTube.v3` |
+| `System.Management.dll`, `System.CodeDom.dll` | System information libraries | `Google.Apis.Auth` |
+| `Newtonsoft.Json.dll` | JSON library | `SpotifyAPI.Web`, `Google.Apis.Core` |
+| `System.Text.Json.dll`, `System.IO.Pipelines.dll`, `System.Text.Encodings.Web.dll`, `Microsoft.Bcl.AsyncInterfaces.dll` | JSON and async helper libraries (sldl also uses `System.Text.Json` directly) | `YoutubeExplode` |
+
+Which library belongs to which comes from the project's dependency list (`sldl.deps.json`). The "Used for" column matches each library to sldl's documented input types.
