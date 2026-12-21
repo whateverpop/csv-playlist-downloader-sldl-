@@ -1,7 +1,7 @@
 # Soulseek playlist downloader - Windows setup
 
-This folder is a complete copy of a working setup (sldl 2.6.0, built for .NET 6).
-No credentials are included. You use your own Soulseek account.
+This folder is a complete copy of my playlist downloader scripts (built around sldl 2.6.0 for .NET 6), adopted for windows.
+No credentials are included, you need your own Soulseek account creds.
 
 ## What it does
 - **sldl** downloads from Soulseek: a CSV playlist, a single track, or an album.
@@ -11,7 +11,7 @@ No credentials are included. You use your own Soulseek account.
 ## Dependencies
 Required:
 1. **Soulseek account** (a separate account from any other Soulseek client is recommended).
-2. **.NET 6 runtime** (x64, or arm64 if your PC is ARM) from dotnet.microsoft.com. Pick ".NET Runtime 6.0.x", not the SDK.
+2. **.NET 6 runtime** (x64 in your case) from dotnet.microsoft.com. Pick ".NET Runtime 6.0.x", not the SDK.
    .NET 6 is out of support but should still be downloadable. If you already have .NET 8 or newer,
    you can try that instead: see the comment in `dl.bat`. Not tested.
 3. **Python 3** from python.org. In the installer tick "Add python.exe to PATH".
@@ -19,14 +19,14 @@ Required:
 
 Optional:
 - Nicotine+ (nicotine-plus.org).
-- yt-dlp + ffmpeg (`winget install yt-dlp.yt-dlp`, `winget install Gyan.FFmpeg`): only for YouTube links.
+- yt-dlp + ffmpeg (`winget install yt-dlp.yt-dlp`, `winget install Gyan.FFmpeg`): only for also processing YouTube links.
   Not needed for CSV/search downloads as far as this config shows.
 
-Do NOT swap in the newest sldl from GitHub: the project was renamed "sockseek" (v3.x) with a different
-config format, and this config will not work with it.
+Do NOT swap in the newest sldl from its GitHub repo page: the project was renamed "sockseek" (v3.x) and now runs with a different
+config format, my config will not work with it I think.
 
 ## Setup
-1. Copy the entire contents of this folder (including the `runtimes` folder) to `C:\Tools\sldl\`.
+1. Copy the entire contents of this repo (including the `runtimes` folder) to `C:\Tools\sldl\`.
 2. Add `C:\Tools\sldl` to PATH (Start > "environment variables" > Path > New). Reopen the terminal.
 3. Edit `sldl.conf`: username, password, and `path` (your download folder).
 4. Edit `renumzeropad.py`: `download_folder` (the SAME folder as `path`). Use forward slashes in both files.
